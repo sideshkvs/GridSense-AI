@@ -74,6 +74,15 @@ def load_model():
     return model, features
 
 
+from setup_project import setup_project
+
+try:
+    with st.spinner("Preparing GridSense AI..."):
+        setup_project()
+except Exception as e:
+    st.error(f"Project setup failed: {e}")
+    st.stop()
+
 df, predictions, anomalies = load_data()
 
 # Sidebar
